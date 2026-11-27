@@ -1,9 +1,10 @@
 form.filters dd.submit.actions:after {
   visibility: visible;
-  position: relative;
+  position: absolute;
   background: #eee;
-  top: -1.85em;
-  left: -0.05em;
+  top: 0;
+  left: 0;
+  right: 0;
   color: #444;
   display: block;
   width: auto;
@@ -18,50 +19,39 @@ form.filters dd.submit.actions:after {
   content: "Сортировать ";
 }
 
+form.filters dd.submit.actions:first-of-type {
+  margin-bottom: 0.6em;
+}
+
 form.filters dd.submit.actions:first-of-type:after {
   content: "Фильтровать ";
 }
 
 form.filters fieldset {
   padding: 0.4em;
+  position: relative;
 }
 
-form.filters dd.submit.actions input {
-  margin: 0;
+form.filters dd.submit.actions,
+dd.sort {
+  position: relative;
 }
 
 form.filters dd.submit.actions:hover:after {
   visibility: hidden !important;
 }
 
-form.search span.submit.actions:after {
-  visibility: visible;
-  position: absolute;
-  top: 0;
-  right: 0.1em;
-  background: #eee;
-  color: #444;
-  width: auto;
-  font-size: 100%;
-  line-height: 1.286;
-  padding: 0.25em 0.75em;
-  background-image: linear-gradient(#fff 2%, #ddd 95%, #bbb 100%);
-  border-radius: 0.25em;
-  box-shadow: none;
-  content: "Поиск";
+form.filters dd.submit.actions input {
+  margin: 0 !important;
 }
 
-form.search input.button {
-  padding: 0.25em 0.6em;
-}
-
-form.search span.submit.actions:hover:after {
-  visibility: hidden;
+dt.include.heading {
+  margin-top: 0.6em !important;
 }
 
 dd.sort:has(option:checked)::after {
-  position: relative;
-  top: -1.4em;
+  position: absolute;
+  top: 0.15em;
   left: 0.3em;
   font-size: 0.99em;
 }
@@ -71,7 +61,7 @@ dd.sort:has(option:checked):hover::after {
 }
 
 dd.sort:has(option:checked) select {
-  color: rgba(0,0,0,0);
+  color: rgba(0, 0, 0, 0);
   height: 1.5em;
   font-size: 0.99em;
 }
@@ -96,6 +86,10 @@ dd.sort:has(option[value="revised_at"]:checked)::after {
   content: "Дате обновления";
 }
 
+dd.sort:has(option[value="bookmarkable_date"]:checked)::after {
+  content: "Дате обновления";
+}
+
 dd.sort:has(option[value="word_count"]:checked)::after {
   content: "Количеству слов";
 }
@@ -114,33 +108,4 @@ dd.sort:has(option[value="comments_count"]:checked)::after {
 
 dd.sort:has(option[value="bookmarks_count"]:checked)::after {
   content: "Закладкам";
-}
-
-dd.sort {
-  position: relative;
-  top: -1.5em;
-  display: block;
-  border-top: 1px solid #f3efec;
-  padding-top: 0.5em;
-}
-
-dt.sort {
-  border-bottom: none;
-}
-
-dt.sort label {
-  position: relative;
-  top: -1.2em;
-}
-
-dd.include,
-dt.include,
-dd.exclude,
-dt.exclude,
-dd.more,
-dt.more,
-form.filters dd.submit.actions:second-of-type,
-fieldset p.footnote {
-  position: relative !important;
-  top: -3em !important;
 }

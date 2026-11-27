@@ -80,6 +80,7 @@ form.search span.submit.actions:after {
   content: "Поиск";
 }
 
+
 form.search input.button {
   padding: 0.25em 0.6em;
 }
